@@ -32,7 +32,7 @@ SOC-Notes/
 
 | Challenge | Focus | Status |
 |---|---|---|
-| ClickFix: The Fake CAPTCHA Trap | Social engineering, command execution, endpoint investigation | In progress |
+| [ClickFix: The Fake CAPTCHA Trap](Challenges/ClickFix-Fake-CAPTCHA/) | Social engineering, clipboard abuse, user-launched PowerShell, endpoint investigation | In progress — initial triage documented |
 
 ## Reporting standards
 
