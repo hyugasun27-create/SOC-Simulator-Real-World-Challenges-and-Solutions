@@ -2,7 +2,7 @@
 
 **Platform:** SOC Simulator  
 **Scenario type:** Endpoint investigation / social engineering  
-**Status:** In progress — initial triage documented
+**Status:** Investigation findings documented — containment decision identified
 
 ## 1. Executive summary
 
@@ -93,7 +93,89 @@ These are investigation leads, not validated detection rules:
 
 To be completed after the full scenario is investigated.
 
-## 11. Sources and assistance
+## 11. Additional findings — payload delivery, C2, and persistence
+
+### Payload hosting server
+
+Sysmon Event ID 3 recorded the following outbound connection:
+
+- **Timestamp:** 2025-05-03 11:06:15
+- **Process:** `powershell.exe`
+- **Destination:** `185.91.69.119:443`
+- **Domain:** `promptcraft.online`
+- **Purpose:** Payload download
+
+**Confirmed payload hosting IP:** `185.91.69.119`  
+**Defanged:** `185.91.69[.]119`
+
+### Command-and-control / credential exfiltration
+
+The firewall recorded an allowed outbound TLS session:
+
+- **Timestamp:** 2025-05-05 10:30:00
+- **Source:** `10.0.1.135:50788`
+- **Destination:** `185.147.124.40:443`
+- **Application:** `ssl`
+- **TLS SNI:** `graph.microsoft.com`
+
+The scenario associates this connection with `cleanuploader.exe` and credential exfiltration.
+
+**Confirmed C2 / exfiltration destination IP:** `185.147.124.40`  
+**Defanged:** `185.147.124[.]40`
+
+**Analyst note:** TLS SNI is client-supplied metadata. The value `graph.microsoft.com` does not prove that the destination is genuine Microsoft infrastructure. Assess the destination IP alongside process context, timing, and other connection evidence.
+
+### Process execution chain
+
+The XDR process tree records this sequence:
+
+1. `explorer.exe` (PID 1000) — interactive user context (`CORP\\anita.garcia`).
+2. `powershell.exe` (PID 1001) — hidden PowerShell with `-ExecutionPolicy Bypass`, downloading and executing `l6E.ps1` from `promptcraft.online`.
+3. `mshta.exe` (PID 1002) — launched with `eemmbryequo[.]shop/index.hta`.
+4. `regasm.exe` (PID 1003) — invoked with `/U` and the path to `l6E.exe`; associated with loading the malicious library.
+5. `cleanuploader.exe` (PID 1004) — launched with `--target chrome --exfil c2-channel`.
+
+### Persistence evidence
+
+XDR registry monitoring recorded a value set at **2025-05-03 11:12:20**:
+
+- **Registry value:** `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\ChromeUpdater`
+- **Data:** `C:\\Users\\anita.garcia\\AppData\\Local\\Temp\\cleanuploader.exe`
+- **Description:** Autostart persistence; parent `regasm.exe`
+
+This Run-key value is configured to launch `cleanuploader.exe` at the user's next logon. Terminating the process alone would not remove this persistence mechanism.
+
+### Containment decision
+
+**First action selected:** Isolate `corp-wks-102` from the network using XDR host isolation.
+
+Rationale:
+- The endpoint has a suspicious outbound C2/exfiltration channel.
+- Chrome's credential store was accessed by `cleanuploader.exe`.
+- A Run-key persistence mechanism is present.
+- Isolation interrupts further network communication while the incident is investigated.
+
+After isolation, recommended follow-up includes preserving evidence, validating isolation, assessing and resetting/revoking potentially exposed credentials, removing malware and persistence through approved procedures, checking for lateral movement and other affected hosts, and planning controlled recovery. These are recommendations, not claims that those actions have already been performed.
+
+### Updated investigation status
+
+- [x] Identify malicious DLL: `Microsoft.Runtime.dll`
+- [x] Identify payload hosting IP: `185.91.69.119`
+- [x] Identify C2 / exfiltration IP: `185.147.124.40`
+- [x] Identify Run-key persistence
+- [x] Determine first containment action: XDR network isolation of `corp-wks-102`
+
+### Lessons learned
+
+- ClickFix shifts detection from downloaded attachments to user-mediated command execution and endpoint behavior.
+- LOLBins such as `mshta.exe` and `regasm.exe` require behavioral monitoring; legitimate Microsoft binaries can be abused.
+- A familiar-looking filename is not proof of legitimacy. Validate path, signature, provenance, process context, and behavior.
+- Correlating browser, process, file, registry, and network telemetry creates a stronger incident narrative.
+- Treat TLS SNI as client-asserted metadata, not authoritative proof of service identity.
+- Inspect persistence locations; terminating a process alone does not eradicate malware.
+- Network isolation is the appropriate first containment action in this scenario because suspicious communication and persistence are present.
+
+## 12. Sources and assistance
 
 - SOC Simulator scenario briefing and SIEM/XDR records shown in the challenge.
 - Walkthroughs/hints or external assistance: disclose here if used.
