@@ -4,27 +4,44 @@ Hands-on SOC investigations built around simulated SOC scenarios. This portfolio
 
 > **Training portfolio:** These are simulated investigations, not production client incidents. Each write-up separates observed evidence, analyst interpretation, unknowns and recommended actions.
 
-## Start here
+## Featured investigations
 
-| Challenge | Focus | Status |
+| Challenge | Focus | Deliverables |
 |---|---|---|
-| [QR Code Phishing](Challenges/QR-Code-Phishing/) | QR phishing, AiTM credential/session theft, mailbox and cloud activity | Investigation report published |
-| [MFA Fatigue — The Notification Flood](Challenges/MFA-Fatigue-Notification-Flood/) | MFA fatigue, AiTM, endpoint C2, hash-based remote authentication, staging and reported transfer | Report, playbook and L2 handover published; simulator completion status should be verified against the platform |
+| [Finance Mailbox Takeover — AiTM](Challenges/Finance-Mailbox-Takeover-AiTM/) | SVG spearphishing, AiTM relay, session-cookie theft/replay, mailbox collection and external forwarding persistence | Executive case study, timeline, investigation guide, SOC playbook, L2/DFIR handover, evidence register, threat-intelligence analysis, AI correlation design |
+| [QR Code Phishing](Challenges/QR-Code-Phishing/) | QR phishing, AiTM credential/session theft, mailbox and cloud activity | Investigation report |
+| [MFA Fatigue — The Notification Flood](Challenges/MFA-Fatigue-Notification-Flood/) | MFA fatigue, AiTM, endpoint C2, hash-based remote authentication, staging and reported transfer | Report, playbook and L2 handover |
 | ClickFix — The Fake CAPTCHA Trap | Social engineering, clipboard abuse, user-launched PowerShell and endpoint investigation | In progress; not presented as complete |
+
+## Start with the Finance Mailbox Takeover case
+
+1. [Executive incident report and timeline](Challenges/Finance-Mailbox-Takeover-AiTM/README.md)
+2. [Manual investigation guide](Challenges/Finance-Mailbox-Takeover-AiTM/Investigation-Guide.md)
+3. [SOC response playbook](Challenges/Finance-Mailbox-Takeover-AiTM/Playbook.md)
+4. [Tier 2 / DFIR handover](Challenges/Finance-Mailbox-Takeover-AiTM/L2-Handover.md)
+5. [Evidence register](Challenges/Finance-Mailbox-Takeover-AiTM/Evidence-Register.md)
+6. [Threat-intelligence analysis](Challenges/Finance-Mailbox-Takeover-AiTM/Threat-Intelligence/Threat-Advisory-Analysis.md)
+7. [AI-assisted correlation design](Challenges/Finance-Mailbox-Takeover-AiTM/AI-Correlation-Design.md)
+8. [Evidence folder and capture checklist](Challenges/Finance-Mailbox-Takeover-AiTM/Evidence/)
 
 ## Repository structure
 
 ```text
 Challenges/
   <Challenge-Name>/
-    README.md          # Executive summary and evidence-led investigation
-    Playbook.md        # Detection, triage, investigation and response
-    L2-Handover.md     # Tier 2 / DFIR handover
-    Evidence/          # Sanitized screenshots, exports and evidence notes
+    README.md
+    Investigation-Guide.md
+    Evidence-Register.md
+    Playbook.md
+    L2-Handover.md
+    Evidence/
+    Threat-Intelligence/
+    AI-Correlation-Design.md
 Playbooks/
   001-ClickFix-Fake-CAPTCHA.md
   002-Credential-Harvesting-AiTM-Phishing.md
   003-MFA-Fatigue-Notification-Flood.md
+  004-AiTM-Session-Theft-Mailbox-Takeover.md
 ```
 
 ## How to use a challenge
@@ -53,8 +70,8 @@ A DNS lookup alone does not prove compromise. A denied authentication does not p
 
 ## AI-ready investigation design
 
-Future AI-assisted workflows should:
-- Normalize events into consistent fields (timestamp, source, host, user, event type, process, source/destination and raw evidence reference).
+AI-assisted workflows should:
+- Normalize events into consistent fields and preserve raw evidence references.
 - Keep raw telemetry separate from analyst assessments and AI-generated summaries.
 - Require every generated claim to cite an event or evidence ID.
 - Separate facts, inferences, recommendations and confidence.
@@ -64,11 +81,12 @@ Future AI-assisted workflows should:
 
 ## Public portfolio safety
 
-- Defang malicious domains and IPs.
+- Defang malicious domains and IPs where appropriate.
 - Never publish passwords, hashes, tokens, session IDs or confidential simulator content.
 - Do not claim containment, recovery or notification actions were executed unless confirmed.
 - Credit walkthroughs, hints and external references used during a challenge.
 - Keep screenshots and exports sanitized.
+- Do not attribute activity to a named actor without corroborating evidence.
 
 ## Disclaimer
 
