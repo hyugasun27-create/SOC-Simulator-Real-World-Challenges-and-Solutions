@@ -8,10 +8,21 @@ Hands-on SOC investigations built around simulated SOC scenarios. This portfolio
 
 | Challenge | Focus | Deliverables |
 |---|---|---|
+| [Cloud Identity Under Siege](Challenges/Cloud-Identity-Under-Siege/) | Hybrid cloud identity, AzureHound / Graph enumeration, Kubernetes API access, endpoint staging, DNS and firewall correlation | Executive report, timeline, investigation guide, evidence register, SOC playbook, L2 handover, threat advisory, AI correlation design |
 | [Finance Mailbox Takeover — AiTM](Challenges/Finance-Mailbox-Takeover-AiTM/) | SVG spearphishing, AiTM relay, session-cookie theft/replay, mailbox collection and external forwarding persistence | Executive case study, timeline, investigation guide, SOC playbook, L2/DFIR handover, evidence register, threat-intelligence analysis, AI correlation design |
 | [QR Code Phishing](Challenges/QR-Code-Phishing/) | QR phishing, AiTM credential/session theft, mailbox and cloud activity | Investigation report |
 | [MFA Fatigue — The Notification Flood](Challenges/MFA-Fatigue-Notification-Flood/) | MFA fatigue, AiTM, endpoint C2, hash-based remote authentication, staging and reported transfer | Report, playbook and L2 handover |
 | ClickFix — The Fake CAPTCHA Trap | Social engineering, clipboard abuse, user-launched PowerShell and endpoint investigation | In progress; not presented as complete |
+
+## Start with Cloud Identity Under Siege
+
+1. [Executive incident report and timeline](Challenges/Cloud-Identity-Under-Siege/README.md)
+2. [Manual investigation guide](Challenges/Cloud-Identity-Under-Siege/Investigation-Guide.md)
+3. [Evidence register](Challenges/Cloud-Identity-Under-Siege/Evidence-Register.md)
+4. [SOC response playbook](Challenges/Cloud-Identity-Under-Siege/Playbook.md)
+5. [Tier 2 / DFIR handover](Challenges/Cloud-Identity-Under-Siege/L2-Handover.md)
+6. [Threat advisory analysis](Challenges/Cloud-Identity-Under-Siege/Threat-Intelligence/Threat-Advisory-Analysis.md)
+7. [AI-assisted correlation design](Challenges/Cloud-Identity-Under-Siege/AI-Correlation-Design.md)
 
 ## Start with the Finance Mailbox Takeover case
 
