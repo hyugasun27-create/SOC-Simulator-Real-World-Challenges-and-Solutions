@@ -15,6 +15,17 @@ Hands-on SOC investigations built around simulated SOC scenarios. This portfolio
 | [MFA Fatigue — The Notification Flood](Challenges/MFA-Fatigue-Notification-Flood/) | MFA fatigue, AiTM, endpoint C2, hash-based remote authentication, staging and reported transfer | Report, playbook and L2 handover |
 | ClickFix — The Fake CAPTCHA Trap | Social engineering, clipboard abuse, user-launched PowerShell and endpoint investigation | In progress; not presented as complete |
 
+
+| [Suspicious Executable Process Burst — JustAskJacky.exe](Challenges/Suspicious-Executable-Process-Burst/) | XDR process-burst triage, Temp-folder artifact correlation, SHA256 pivoting and L2/DFIR escalation | Executive case study, evidence register, investigation guide, MSSP notification, L2 handover, SOC playbook |
+
+## Start with Suspicious Executable Process Burst
+1. [Case study and analyst conclusion](Challenges/Suspicious-Executable-Process-Burst/README.md)
+2. [Evidence register](Challenges/Suspicious-Executable-Process-Burst/Evidence-Register.md)
+3. [Manual investigation guide](Challenges/Suspicious-Executable-Process-Burst/Investigation-Guide.md)
+4. [MSSP customer notification](Challenges/Suspicious-Executable-Process-Burst/Customer-Notification.md)
+5. [Tier 2 / DFIR handover](Challenges/Suspicious-Executable-Process-Burst/L2-DFIR-Handover.md)
+6. [SOC triage playbook](Challenges/Suspicious-Executable-Process-Burst/Playbook.md)
+
 ## Start with Edge-Device Exploitation
 1. [Incident report](Challenges/Edge-Device-Exploitation/Incident-Report.md)
 2. [Investigation guide](Challenges/Edge-Device-Exploitation/Investigation-Guide.md)
