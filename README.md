@@ -4,6 +4,14 @@ Hands-on SOC investigations built around simulated SOC scenarios. This portfolio
 
 > **Training portfolio:** These are simulated investigations, not production client incidents. Each write-up separates observed evidence, analyst interpretation, unknowns and recommended actions.
 
+## KC7 investigations
+
+| Investigation | Focus | Deliverables |
+|---|---|---|
+| [Afomiya — Identity and Sensitive-Information Investigation](Challenges/KC7-Afomiya-Investigation/) | KQL pivots across network, authentication and email telemetry; reconnaissance-style activity; evidence limitations | Case summary, investigation guide, evidence register, partial timeline, KQL patterns and lessons learned |
+
+This is an educational KC7 investigation write-up based on retained analyst notes. It does not reproduce KC7 datasets, challenge assets or answer keys. Findings distinguish observations from hypotheses and explicitly document missing evidence.
+
 ## Featured investigations
 
 | Challenge | Focus | Deliverables |
